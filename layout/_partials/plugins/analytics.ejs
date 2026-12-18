@@ -72,4 +72,8 @@
     <% import_js(theme.static_prefix.internal_js, 'openkounter.js', 'defer') %>
   <% } %>
 
+  <% if(theme.web_analytics['hexo-fluid-counter'] && theme.web_analytics['hexo-fluid-counter'].server_url) { %>
+    <% import_js(theme.static_prefix.internal_js, 'hexo-fluid-counter.js', 'defer') %>
+  <% } %>
+
 <% } %>

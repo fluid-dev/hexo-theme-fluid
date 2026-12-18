@@ -296,6 +296,19 @@ web_analytics:
     # If true, ignore localhost & 127.0.0.1 & [::1]
     ignore_local: false
 
+  # Hexo Fluid Counter 计数统计（可自部署，基于 Vercel + Postgres），可用于 PV UV 展示
+  # Hexo Fluid Counter count statistics (self-hosted, based on Vercel + Postgres), which can be used for PV UV display
+  hexo-fluid-counter:
+    # Hexo Fluid Counter API 服务器地址
+    # Hexo Fluid Counter API server URL, e.g. https://counter.example.com
+    server_url:
+    # 统计页面时获取路径的属性，通常使用 window.location.pathname
+    # Get the attribute of the page path during statistics
+    path: window.location.pathname
+    # 开启后不统计本地路径（localhost、127.0.0.1、[::1]）
+    # If true, ignore localhost & 127.0.0.1 & [::1]
+    ignore_local: false
+
   # Umami Analytics，仅支持自部署。如果要展示 PV UV 需要填写所有配置项，否则只填写 `src` 和 `website_id` 即可
   # Umami Analytics, only Self-host support. If you want to display PV UV need to set all config items, otherwise only set 'src' and 'website_id'
   # See: https://umami.is/docs
@@ -474,9 +487,9 @@ footer:
   statistics:
     enable: false
 
-    # 统计数据来源，使用 leancloud, umami, openkounter 需要设置 `web_analytics` 中对应的参数；使用 busuanzi 不需要额外设置，但是有时不稳定，另外本地运行时 busuanzi 显示统计数据很大属于正常现象，部署后会正常
-    # Data source. If use leancloud, umami, openkounter, you need to set the parameter in `web_analytics`
-    # Options: busuanzi | leancloud | umami | openkounter
+    # 统计数据来源，使用 leancloud, umami, openkounter, hexo-fluid-counter 需要设置 `web_analytics` 中对应的参数；使用 busuanzi 不需要额外设置，但是有时不稳定，另外本地运行时 busuanzi 显示统计数据很大属于正常现象，部署后会正常
+    # Data source. If use leancloud, umami, openkounter, hexo-fluid-counter, you need to set the parameter in `web_analytics`
+    # Options: busuanzi | leancloud | umami | openkounter | hexo-fluid-counter
     source: "busuanzi"
 
   # 国内大陆服务器的备案信息
@@ -619,7 +632,7 @@ post:
       enable: false
       # 统计数据来源
       # Data Source
-      # Options: busuanzi | leancloud | umami
+      # Options: busuanzi | leancloud | umami | openkounter | hexo-fluid-counter
       source: "busuanzi"
 
   # 在文章开头显示文章更新时间，该时间默认是 md 文件更新时间，可通过 front-matter 中 `updated` 手动指定（和 date 一样格式）

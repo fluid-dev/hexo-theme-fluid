@@ -58,6 +58,13 @@
         </span>
         <% import_js(theme.static_prefix.internal_js, 'openkounter.js', 'defer') %>
 
+      <% } else if (theme.post.meta.views.source === 'hexo-fluid-counter')  { %>
+        <span id="hexo-fluid-counter-page-views-container" style="display: none">
+          <i class="iconfont icon-eye" aria-hidden="true"></i>
+          <%- views_texts[0] %><span id="hexo-fluid-counter-page-views"></span><%- views_texts[1] %>
+        </span>
+        <% import_js(theme.static_prefix.internal_js, 'hexo-fluid-counter.js', 'defer') %>
+
       <% } else if (theme.post.meta.views.source === 'busuanzi')  { %>
         <span id="busuanzi_container_page_pv" style="display: none">
           <i class="iconfont icon-eye" aria-hidden="true"></i>
