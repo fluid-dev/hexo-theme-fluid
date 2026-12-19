@@ -24,6 +24,7 @@ hexo.extend.helper.register('export_config', function () {
     toc: theme.post.toc,
     lazyload: theme.lazyload,
     web_analytics: theme.web_analytics,
+    waline: theme.waline,
     search_path: urlJoin(config.root, theme.search.path),
     include_content_in_search: theme.search.content,
   };

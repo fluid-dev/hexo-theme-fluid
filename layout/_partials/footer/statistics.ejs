@@ -69,6 +69,23 @@
       </span>
     <% } %>
     <% import_js(theme.static_prefix.internal_js, 'umami-view.js', 'defer') %>
+
+  <% } else if (theme.footer.statistics.source === 'waline') { %>
+    <% if (pv_texts.length >= 2) { %>
+      <span id="waline-site-pv-container" style="display: none">
+        <%- pv_texts[0] %>
+        <span id="waline-site-pv"></span>
+        <%- pv_texts[1] %>
+      </span>
+    <% } %>
+    <% if (uv_texts.length >= 2) { %>
+      <span id="waline-site-uv-container" style="display: none">
+        <%- uv_texts[0] %>
+        <span id="waline-site-uv"></span>
+        <%- uv_texts[1] %>
+      </span>
+    <% } %>
+    <% import_js(theme.static_prefix.internal_js, 'waline-view.js', 'defer') %>
   <% } %>
 
 </div>
