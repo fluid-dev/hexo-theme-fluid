@@ -36,6 +36,23 @@
     <% } %>
     <% import_js(theme.static_prefix.internal_js, 'openkounter.js', 'defer') %>
 
+  <% } else if (theme.footer.statistics.source === 'hexo-fluid-counter') { %>
+    <% if (pv_texts.length >= 2) { %>
+      <span id="hexo-fluid-counter-site-pv-container" style="display: none">
+        <%- pv_texts[0] %>
+        <span id="hexo-fluid-counter-site-pv"></span>
+        <%- pv_texts[1] %>
+      </span>
+    <% } %>
+    <% if (uv_texts.length >= 2) { %>
+      <span id="hexo-fluid-counter-site-uv-container" style="display: none">
+        <%- uv_texts[0] %>
+        <span id="hexo-fluid-counter-site-uv"></span>
+        <%- uv_texts[1] %>
+      </span>
+    <% } %>
+    <% import_js(theme.static_prefix.internal_js, 'hexo-fluid-counter.js', 'defer') %>
+
   <% } else if (theme.footer.statistics.source === 'busuanzi') { %>
     <% if (pv_texts.length >= 2) { %>
       <span id="busuanzi_container_site_pv" style="display: none">
